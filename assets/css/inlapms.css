@@ -1,0 +1,270 @@
+/* ============================================================
+   INLAPMS – Main Stylesheet
+   ============================================================ */
+
+:root {
+  --brand-primary:   #1a3a5c;
+  --brand-secondary: #1a73e8;
+  --brand-accent:    #f4a228;
+  --brand-light:     #e8f0fe;
+  --sidebar-width:   260px;
+  --topbar-height:   60px;
+  --body-bg:         #f0f2f5;
+  --card-radius:     12px;
+  --shadow-sm:       0 2px 8px rgba(0,0,0,.08);
+  --shadow-md:       0 4px 20px rgba(0,0,0,.12);
+}
+
+/* ── Global ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--body-bg);
+  font-size: .9rem;
+  color: #2d3748;
+}
+
+a { color: var(--brand-secondary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Auth Pages ─────────────────────────────────────────── */
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--brand-primary) 0%, #0d2137 50%, #1a3a5c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 480px;
+  padding: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-logo {
+  width: 60px;
+  height: 60px;
+  background: var(--brand-primary);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.8rem;
+  margin: 0 auto 1.2rem;
+  box-shadow: 0 4px 12px rgba(26,58,92,.3);
+}
+
+.auth-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  text-align: center;
+  margin-bottom: .3rem;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: #718096;
+  font-size: .85rem;
+  margin-bottom: 1.8rem;
+}
+
+/* ── Form Controls ──────────────────────────────────────── */
+.form-label { font-weight: 500; font-size: .85rem; color: #4a5568; }
+
+.form-control, .form-select {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  padding: .6rem .9rem;
+  font-size: .9rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--brand-secondary);
+  box-shadow: 0 0 0 3px rgba(26,115,232,.12);
+}
+
+.input-group .form-control { border-right: 0; }
+.input-group .input-group-text {
+  border: 1.5px solid #e2e8f0;
+  border-left: 0;
+  background: transparent;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn-brand {
+  background: var(--brand-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: .65rem 1.5rem;
+  font-weight: 600;
+  letter-spacing: .3px;
+  transition: background .2s, transform .1s;
+}
+.btn-brand:hover { background: #0d2137; color: #fff; }
+.btn-brand:active { transform: scale(.98); }
+
+/* ── OTP Input ──────────────────────────────────────────── */
+.otp-inputs { display: flex; gap: .6rem; justify-content: center; }
+.otp-inputs input {
+  width: 48px; height: 56px;
+  text-align: center; font-size: 1.4rem; font-weight: 700;
+  border: 2px solid #e2e8f0; border-radius: 10px;
+  transition: border-color .2s;
+}
+.otp-inputs input:focus { border-color: var(--brand-secondary); outline: none; }
+
+/* ── Strength meter ─────────────────────────────────────── */
+.strength-bar { height: 5px; border-radius: 4px; transition: width .3s, background .3s; }
+
+/* ── Admin Layout ───────────────────────────────────────── */
+.inlapms-wrapper { display: flex; min-height: 100vh; }
+
+.inlapms-sidebar {
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, var(--brand-primary) 0%, #0d2035 100%);
+  color: #fff;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  overflow-y: auto;
+  transition: transform .3s;
+}
+
+.sidebar-brand {
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.15);
+}
+
+.brand-icon {
+  width: 38px; height: 38px;
+  background: var(--brand-accent);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; flex-shrink: 0;
+}
+
+.sidebar-user-card {
+  background: rgba(255,255,255,.07);
+  border-radius: 10px;
+}
+
+.inlapms-sidebar .nav-link {
+  color: rgba(255,255,255,.75);
+  border-radius: 8px;
+  padding: .55rem .75rem;
+  font-size: .875rem;
+  transition: background .2s, color .2s;
+}
+.inlapms-sidebar .nav-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+.inlapms-sidebar .nav-link.active {
+  background: var(--brand-secondary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(26,115,232,.35);
+}
+
+.nav-label {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,.35);
+  text-transform: uppercase;
+  list-style: none;
+}
+
+.inlapms-content {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Topbar ─────────────────────────────────────────────── */
+.inlapms-topbar {
+  height: var(--topbar-height);
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex; align-items: center;
+  padding: 0 1.5rem;
+  gap: 1rem;
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Main Content ───────────────────────────────────────── */
+.inlapms-main {
+  padding: 1.8rem;
+  flex: 1;
+}
+
+/* ── Cards ──────────────────────────────────────────────── */
+.stat-card {
+  background: #fff;
+  border-radius: var(--card-radius);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #e8edf3;
+  transition: box-shadow .2s;
+}
+.stat-card:hover { box-shadow: var(--shadow-md); }
+
+.stat-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+
+/* ── Tables ─────────────────────────────────────────────── */
+.table-inlapms thead th {
+  background: var(--brand-primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  border: none;
+  padding: .8rem 1rem;
+}
+.table-inlapms tbody tr { transition: background .15s; }
+.table-inlapms tbody tr:hover { background: var(--brand-light); }
+.table-inlapms td { vertical-align: middle; padding: .75rem 1rem; }
+
+/* ── Badges ─────────────────────────────────────────────── */
+.role-badge { font-size: .72rem; padding: .28em .7em; border-radius: 20px; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1199.98px) {
+  .inlapms-sidebar { transform: translateX(-100%); }
+  .inlapms-sidebar.show { transform: translateX(0); }
+  .inlapms-content { margin-left: 0; }
+}
+
+/* ── Utilities ──────────────────────────────────────────── */
+.page-heading {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
